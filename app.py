@@ -16,7 +16,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-st.set_page_config(page_title="ML в Streamlit", page_icon="🤖", layout="wide")
+st.set_page_config(page_title="ML в Streamlit", page_icon=":material/model_training:", layout="wide")
 
 DATASETS = {
     "Ирисы": load_iris,
@@ -74,7 +74,8 @@ def train_model(data_key, X, y, model_name, params_items, test_size, seed):
     return model
 
 
-st.title("🤖 Классификация: обучение и предсказание")
+st.caption("Практическая работа 5 · Машинное обучение")
+st.title("Классификация: обучение и предсказание")
 
 with st.sidebar:
     st.header("Настройки")
@@ -163,10 +164,10 @@ with tab_quality:
     rep = classification_report(y_test, y_pred, target_names=class_names, output_dict=True, zero_division=0)
     st.dataframe(pd.DataFrame(rep).T.round(3))
     st.download_button(
-        "💾 Скачать модель (pickle)", pickle.dumps(model),
+        "Скачать модель (pickle)", pickle.dumps(model), icon=":material/download:",
         file_name=f"model_{model_name.replace(' ', '_')}.pkl", mime="application/octet-stream",
     )
-    st.caption("⚠️ Загружайте pickle-файлы только из доверенных источников: при распаковке может выполниться произвольный код.")
+    st.caption(":material/warning: Загружайте pickle-файлы только из доверенных источников: при распаковке может выполниться произвольный код.")
 
 with tab_importance:
     clf = model[-1]
