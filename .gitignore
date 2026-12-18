@@ -18,3 +18,4 @@ __pycache__/
 # Streamlit secrets / local config
 .env
 .streamlit/secrets.toml
+.~*
